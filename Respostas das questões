@@ -1,0 +1,71 @@
+Formulários de cadastro (cadastro.php)
+
+1. Qual a função do formulário HTML? 
+R: Coletar os dados digitados pelo usuário na tela e enviá-los para o servidor processar.
+
+2. Para que serve method="POST"? 
+R: Envia os dados do formulário no corpo da requisição HTTP (e não na URL), o que é mais indicado para envios de dados e cadastros.
+
+3. Qual a finalidade de name nos campos? 
+R: Identificar cada campo no PHP; o valor do atributo name vira a chave usada para acessar o dado em $_POST['...'].
+
+4. Por que utilizamos if para apresentar campos diferentes?
+R: Porque cada categoria (aluno, professor ou funcionario) tem atributos próprios, então o if exibe apenas os campos da categoria escolhida.
+
+5. Qual a função do campo hidden?
+R: Enviar um valor invisível para o usuário (no caso, tipo) junto com os demais dados do formulário para que salvar.php saiba qual objeto criar.
+
+##################################################################
+##################################################################
+
+Recebendo dados e criando objetos (salvar.php)
+
+1. Qual a função de $_POST?
+R: É uma variável superglobal do PHP que guarda os dados enviados via requisição HTTP POST (como os campos do formulário).
+
+2. O que significa new Aluno()?
+R: Instancia (cria) um novo objeto da classe Aluno na memória e executa o método __construct() passando os valores iniciais.
+
+3. Por que utilizamos $_SESSION?
+R: Porque o enunciado pede armazenar os registros durante a navegação sem banco de dados, e a sessão mantém os dados disponíveis entre diferentes páginas enquanto a sessão ativa existir.
+
+4. Qual a função de header()?
+R: Enviar cabeçalhos HTTP na resposta do servidor — aqui, header("Location: ...") redireciona o navegador para a tela de visualização após salvar.
+
+5. Qual a diferença entre criar um objeto e armazenar seus dados na sessão?
+R: Criar o objeto (new ...) instancia a classe e permite usar seus métodos/regras (como calcular média ou situação), enquanto armazenar na $_SESSION guarda os dados resultantes para persistirem entre as requisições e serem exibidos em outras telas.
+
+####################################################################################################################################
+
+Tela de visualização (visualizar.php)
+
+1. Qual a função do foreach?
+R: Percorrer cada item (cada registro salvo) dentro do array $registros para gerar uma linha <tr> na tabela.
+
+2. Como o PHP identifica qual tabela deve apresentar?
+R: Verificando o valor de $tipo (recebido via $_GET['tipo']) com estruturas if para exibir cabeçalhos e colunas específicas de aluno, professor ou funcionario.
+
+3. Para que serve count()?
+R: Contar quantos elementos existem no array $registros, permitindo saber se há cadastros ou se deve mostrar "Nenhum cadastro encontrado.".
+
+4. O que acontece quando não existe nenhum cadastro?
+R: A condição count($registros) == 0 é verdadeira e a página exibe a mensagem "Nenhum cadastro encontrado." em vez da tabela.
+
+5. Por que utilizamos htmlspecialchars()?
+R: Converter caracteres especiais em entidades HTML para ajudar a prevenir ataques XSS e evitar que caracteres como < ou > quebrem a estrutura HTML da página.
+
+####################################################################################################################################
+
+Testando o sistema
+
+1. O sistema conseguiu armazenar os diferentes cadastros?
+R: Sim, separando os registros por categoria na sessão (alunos, professores e funcionarios) durante a navegação.
+
+2. Os formulários apresentam campos diferentes para cada categoria?
+R: Sim, além dos dados básicos comuns, cada tipo exibe seus campos específicos.
+
+3. As informações aparecem corretamente nas tabelas?
+R: Sim, exibindo as colunas correspondentes a cada categoria e os cálculos/formatações esperados.
+
+4. Qual a importância de testar os dados antes de armazená-los?
+R: Evitar que dados vazios, inválidos ou fora da regra (como notas fora de 0 a 10 ou salário negativo) entrem no sistema e causem erros ou inconsistências.
